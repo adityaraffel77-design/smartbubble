@@ -41,10 +41,10 @@ a{display:none;width:100%;padding:18px;border-radius:40px;background:#fff;color:
 // ===== ATUR DI SINI =====
 // Format: TAHUN-BULAN-TANGGAL T JAM:MENIT:DETIK, +07:00 artinya WIB
 const BUKA = "2026-12-26T12:00:00+07:00";
-const LINK = "https://www.mediafire.com/"; // TES // BESOK JAM 12: tempel link MediaFire di antara tanda kutip
+const LINK = ""; // BESOK JAM 12: tempel link MediaFire di antara tanda kutip
 // ========================
 
-const target = Date.now() + 5000; // TES 5 detik
+const target = new Date(BUKA).getTime();
 function hitung() {
   let s = Math.max(0, Math.ceil((target - Date.now()) / 1000));
   if (s === 0) {
