@@ -34,7 +34,6 @@ a{display:none;width:100%;padding:18px;border-radius:40px;background:#fff;color:
 <p id="t">Link download kebuka dalam</p>
 <div id="w"></div>
 <a id="l" target="_blank" rel="noopener">Download APK</a>
-<p id="s" style="display:none;font-size:.8rem;word-break:break-all;user-select:all"></p>
 <p>Build by Reyz</p>
 </main>
 
@@ -42,7 +41,7 @@ a{display:none;width:100%;padding:18px;border-radius:40px;background:#fff;color:
 // ===== ATUR DI SINI =====
 // Format: TAHUN-BULAN-TANGGAL T JAM:MENIT:DETIK, +07:00 artinya WIB
 const BUKA = "2026-12-26T12:00:00+07:00";
-const LINK = "https://www.mediafire.com/file/n0oiwus84b3wj4p/SmartBubble+All+Phone.apk/file";
+const LINK = ""; // BESOK JAM 12: tempel link MediaFire di antara tanda kutip
 // ========================
 
 const target = new Date(BUKA).getTime();
@@ -52,11 +51,9 @@ function hitung() {
     document.getElementById("t").textContent = "Udah bisa di-download!";
     document.getElementById("w").style.display = "none";
     const a = document.getElementById("l");
-    a.href = LINK;
-    a.style.display = "inline-block";
-    const c = document.getElementById("s");
-    c.textContent = LINK; // kalau tombol nggak jalan, tekan lama lalu salin
-    c.style.display = "block";
+    if (LINK) { a.href = LINK; a.style.display = "inline-block"; }
+    else document.getElementById("t").textContent = "Link lagi di-upload, muat ulang sebentar lagi ya";
+
     clearInterval(jalan);
     return;
   }
@@ -68,5 +65,11 @@ function hitung() {
 const jalan = setInterval(hitung, 1000);
 hitung();
 </script>
+<script>
+// penghalang ringan: klik kanan, tekan lama, seret, dan dipasang di dalam web orang
+if (top !== self) document.documentElement.innerHTML = "";
+["contextmenu","dragstart","selectstart","copy"].forEach(e => addEventListener(e, x => x.preventDefault()));
+</script>
+<style>*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}</style>
 </body>
 </html>
